@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="test.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+<body>
+    <div class="box">
+        <div class="watermelon">
+    <p>Pomodoro Timer</p>
+    <img src="watermelon.png"></div>
+    <div id="session-type">Work
+        <!-- <button class="icon"> -->
+        <i id="icon" class="fa-brands fa-readme fa-bounce" style="display: none;  font-weight: bold;"></i>
+        <!-- </button> -->
+    </div>
+    <div id="timer">25:00</div>
+    <div class="buttons">
+    <button id="start"  onclick="book()">Start</button>
+    <button id="pause">Pause</button>
+    <button id="reset">Reset</button>
+    </div>
+</div>
+    <script>
+        let worktime=25*60; //in seconds
+        let breaktime=5*60; 
+        isWork=true; 
+        let timeleft=worktime; //kotokkhn kaaj baki or choltese
+        let timeInterval=null; //0 theke shuru
+        
+        const timerDisplay=document.getElementById("timer");
+        const session_type_display=document.getElementById("session-type");
+
+        function updateDisplay() {
+
+            let minutes=Math.floor(timeleft/60); //to convert the seconds got in worktime to minutes
+            let seconds=timeleft % 60; 
+            timerDisplay.textContent=`${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`; 
+        }
+
+        function switchSession() {
+
+            isWork=!isWork;
+            if (isWork) {
+                timeleft=worktime; 
+                session_type_display.textContent= "Work";
+                 icon.style.display = "inline-block";  
+            } else {
+                timeleft=breaktime; 
+                session_type_display.textContent= "Break";
+                icon.style.display = "none"; 
+            }
+        }
+
+        function startTimer() {
+            if (timeInterval) return; // mane ekbar ei timeInterval er loop chola shuru korle abar chalu hbena
+            timeInterval= setInterval (function() {
+                timeleft--; 
+                if (timeleft < 0) {
+                    switchSession();
+                }
+                updateDisplay();
+            }, 1000); 
+        }
+
+        function pauseTimer() {
+            clearInterval(timeInterval); //time counting stop kore not restart
+            timeInterval=null; //no timer iyot 0 oi nw jay, means no active interval
+        }
+
+        function resetTimer(){
+
+                pauseTimer(); //age eta na kore time thamabo, jei time theke pause hobe oi time theke reset korbo
+                isWork=true; 
+                timeleft=worktime; //kotokkhn kaaj baki or choltese
+                session_type_display.textContent= "Work"; 
+                updateDisplay();
+        }
+
+
+        const startBtn=document.getElementById("start").addEventListener("click",startTimer);
+        document.getElementById("pause").addEventListener("click",pauseTimer);
+        document.getElementById("reset").addEventListener("click",resetTimer);
+
+startBtn.addEventListener("click", function() {
+  if (timerInterval) return; // already running
+
+  // show alarm when starting work session
+  if (isWork) icon.style.display = "block";
+
+  timerInterval = setInterval(updateTimer, 1000);
+});
+
+
+    </script>
+
+</body>
+</html>

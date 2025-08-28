@@ -1,0 +1,170 @@
+*{
+    margin:0; 
+    padding:0; 
+    box-sizing:border-box;
+}
+:root{
+    --primary: #b7c879; 
+    --primary-light: #a3bc3e;
+    --dark:black; 
+    --success:#e9a793;
+    --hover:#da8267;
+    --border: rgb(201, 201, 201);
+}
+body {
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height:100vh;
+   background-color: #282828;
+   
+}
+
+.box {
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding:10px 25px;
+    gap:15px;
+    /* border: 2px solid var(--border); */
+    width:50%;
+    height:400px;
+    max-height:800px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5) ;
+    border-radius: 26px;
+    background-color: var(--primary);
+    
+    
+}
+
+
+p {
+    font-size: 42px;
+    font-weight: 600;
+    color:white;
+}
+
+#session-type{
+    font-size: 32px;
+    font-weight: 500;
+
+}
+
+#timer {
+    font-size: 52px;
+    font-weight: bold;
+    color:rgb(95, 93, 93);
+}
+
+.buttons{
+    display: flex;
+    gap: 10px;
+    
+}
+#start, #pause, #reset {
+    padding: 20px 25px;
+    font-size: 18px;
+    font-weight: 500;
+    background-color: var(--success);
+    
+    border-radius: 6px;
+    cursor:pointer;
+    border: var(--success);
+    box-shadow: 0 10px rgb(95, 93, 93);
+}
+
+#start:hover,
+#pause:hover,
+#reset:hover{
+    background-color:var(--hover) ;
+}
+
+
+#start:active,
+#pause:active,
+#reset:active {
+    transform: translateY(4px);
+    box-shadow: 0 7px rgb(95, 93, 93);
+}
+
+
+ .icon{
+    display: none;
+    border:none;
+    background: transparent;
+}
+
+
+
+img {
+    width:60px;
+    height:60px;
+    margin: 0 15px;
+ 
+}
+
+
+.watermelon {
+    display: flex;
+    flex-direction: row;
+}
+/*
+.fa-brands{
+    width:100%;
+    height:auto;
+    border:none;
+} */
+@media (max-width:768px) {
+    
+    .box {
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width:70%;
+
+    }
+
+    p {
+        text-align: center;
+    }
+
+    .buttons {
+        display: flex;
+        gap:20px;
+        
+    }
+
+
+    #start, #pause, #reset {
+    padding: 15px 20px;
+    font-size: 18px;
+    font-weight: 500;
+    background-color: var(--success);
+    
+    border-radius: 6px;
+    cursor:pointer;
+    border: var(--success);
+    box-shadow: 0 10px rgb(95, 93, 93);
+}
+}
+
+
+@media (max-width:480px) {
+ .box {
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width:90%;
+
+    }
+
+    .buttons {
+        display: flex;
+        gap:15px;
+        
+    }
+} 
